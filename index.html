@@ -24,7 +24,14 @@
 	.karte h3 { margin: 0 0 4px; font-size: 17px; }
 	.karte p { margin: 0; color: var(--muted); font-size: 15px; }
 	figure { margin: 0; }
-	figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); image-rendering: pixelated; display: block; }
+	figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+	figure a { display: block; cursor: zoom-in; }
+	figure a:hover img, figure a:focus-visible img { border-color: var(--accent); }
+	.bilder { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+	#voll { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+		background: rgba(5, 5, 8, .96); cursor: zoom-out; }
+	#voll[open] { display: flex; align-items: center; justify-content: center; }
+	#voll img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
 	figcaption { color: var(--muted); font-size: 14px; padding: 6px 2px; }
 	ol li { margin: 8px 0; }
 	code, kbd { background: #23232f; border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; font: 14px Consolas, monospace; }
@@ -57,11 +64,12 @@
 
 	<section>
 		<h2>So sieht es aus</h2>
-		<div class="raster">
-			<figure><img src="bilder/menue.png" alt="Startseite des Menüs"><figcaption>Das Menü</figcaption></figure>
-			<figure><img src="bilder/emotes.png" alt="Emote-Auswahl"><figcaption>Emotes mit Suche und Favoriten</figcaption></figure>
-			<figure><img src="bilder/rad.png" alt="Emote-Rad"><figcaption>Das Emote-Rad</figcaption></figure>
-			<figure><img src="bilder/party.png" alt="DJ-Pult mit Liedliste"><figcaption>Party am DJ-Pult</figcaption></figure>
+		<p class="klein">Anklicken für Vollbild, mit den Pfeiltasten blättern.</p>
+		<div class="raster bilder">
+			<figure><a href="bilder/menue.png"><img src="bilder/menue.png" alt="Startseite des Menüs"></a><figcaption>Das Menü</figcaption></figure>
+			<figure><a href="bilder/emotes.png"><img src="bilder/emotes.png" alt="Emote-Auswahl"></a><figcaption>Emotes mit Suche und Favoriten</figcaption></figure>
+			<figure><a href="bilder/rad.png"><img src="bilder/rad.png" alt="Emote-Rad"></a><figcaption>Das Emote-Rad</figcaption></figure>
+			<figure><a href="bilder/party.png"><img src="bilder/party.png" alt="DJ-Pult mit Liedliste"></a><figcaption>Party am DJ-Pult</figcaption></figure>
 		</div>
 	</section>
 
@@ -96,5 +104,21 @@
 	<p class="klein" style="margin-top: 48px">Cosmetix ist kein offizielles Minecraft-Produkt und weder von Mojang noch von Microsoft
 	genehmigt oder mit ihnen verbunden.</p>
 </main>
+<dialog id="voll" aria-label="Bild im Vollbild"><img alt=""></dialog>
+<script>
+	const voll = document.getElementById('voll'), gross = voll.querySelector('img'), bilder = [...document.querySelectorAll('figure a')];
+	let nummer = 0;
+	function zeige(i) {
+		nummer = (i + bilder.length) % bilder.length;
+		gross.src = bilder[nummer].href;
+		gross.alt = bilder[nummer].querySelector('img').alt;
+	}
+	bilder.forEach((link, i) => link.addEventListener('click', e => { e.preventDefault(); zeige(i); voll.showModal(); }));
+	voll.addEventListener('click', () => voll.close());
+	voll.addEventListener('keydown', e => {
+		if (e.key === 'ArrowRight') zeige(nummer + 1);
+		if (e.key === 'ArrowLeft') zeige(nummer - 1);
+	});
+</script>
 </body>
 </html>
