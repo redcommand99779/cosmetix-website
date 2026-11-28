@@ -38,71 +38,252 @@
 	table { border-collapse: collapse; width: 100%; }
 	td { border-bottom: 1px solid var(--line); padding: 7px 4px; }
 	td:first-child { width: 70px; }
+	.oben { position: fixed; top: 10px; right: 10px; display: flex; gap: 6px; z-index: 3; }
+	.oben button { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px;
+		font: 14px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+	.oben button:hover, .oben button:focus-visible { border-color: var(--accent); }
+	#schnee { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+	a { color: #a78bfa; }
+	details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+	summary { cursor: pointer; font-weight: 600; }
+	summary span { color: var(--muted); font-weight: 400; margin-left: 6px; }
+	details p { color: var(--muted); margin: 8px 0 0; }
+	.galerie { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+	.galerie li { text-align: center; font-size: 13px; color: var(--muted); line-height: 1.3; }
+	.galerie img, .galerie .leer { display: block; width: 96px; height: 96px; margin: 0 auto 4px; image-rendering: pixelated;
+		background: #23232f; border-radius: 10px; }
+	.galerie .leer { font-size: 34px; line-height: 96px; color: var(--accent); }
+	.neu li { margin: 6px 0; }
 </style>
 </head>
 <body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+<div class="oben">
+	<button type="button" id="sprache">English</button>
+	<button type="button" id="flocken" aria-pressed="true" title="Schnee an oder aus">❄</button>
+</div>
 <main>
 	<header>
 		<img src="bilder/logo.png" alt="">
 		<h1>Cosmetix</h1>
-		<p>Capes, Wings, Pets, Emotes und eine eigene DJ-Party für Minecraft 26.2</p>
-		<a class="knopf" href="cosmetix-1.0.0-release.jar" download>Mod herunterladen</a>
-		<p class="klein">Rund 30 MB, mit allem drin. Für Minecraft 26.2 mit Fabric.</p>
-		<p class="klein">Neu: Weihnachtsmütze, Schneeballschlacht, Schneeengel und mehr für den Winter.</p>
+		<p data-en="Capes, wings, pets, emotes and your own DJ party for Minecraft 26.2">Capes, Wings, Pets, Emotes und eine eigene DJ-Party für Minecraft 26.2</p>
+		<a class="knopf" href="cosmetix-1.0.0-release.jar" download data-en="Download the mod">Mod herunterladen</a>
+		<p class="klein" data-en="About 30 MB with everything included. For Minecraft 26.2 with Fabric.">Rund 30 MB, mit allem drin. Für Minecraft 26.2 mit Fabric.</p>
+		<p class="klein" data-en="New: Santa hat, snowball fights, snow angels and more for winter.">Neu: Weihnachtsmütze, Schneeballschlacht, Schneeengel und mehr für den Winter.</p>
 	</header>
 
 	<section>
-		<h2>Was drin ist</h2>
+		<h2 data-en="What is new">Was ist neu</h2>
+		<ul class="neu">
+			<li data-en="&lt;b&gt;Version 4&lt;/b&gt; (28 Nov 2026), winter: Santa hat, Christmas aura, the pets Gift and Snowman, Snowball, Snowball Fight for two, Snow Angel and Freezing."><b>Version 4</b> (28.11.2026), Winter: Weihnachtsmütze, Weihnachts-Aura, die Pets Geschenk und Schneemann, Snowball, Schneeballschlacht zu zweit, Snow Angel und Freezing.</li>
+			<li data-en="&lt;b&gt;Version 3&lt;/b&gt; (28 Nov 2026): first public version."><b>Version 3</b> (28.11.2026): erste öffentliche Version.</li>
+		</ul>
+	</section>
+
+	<section>
+		<h2 data-en="What is inside">Was drin ist</h2>
 		<div class="raster">
-			<div class="karte"><h3>Anziehen</h3><p>Animierte Capes und Wings, bis zu vier Pets, auch jeder Mob, Ninja-Stirnbänder, eigene Schilde, Auren und bunte Namen.</p></div>
-			<div class="karte"><h3>Über 50 Emotes</h3><p>Tänze, Memes, Instrumente, Zauberwürfel, Essen, Ausrutschen und vieles mehr, mit eigenen 3D-Gegenständen.</p></div>
-			<div class="karte"><h3>Zusammen</h3><p>High Five, Picknick, Lagerfeuer, Polonaise, Schere Stein Papier und 4 Gewinnt.</p></div>
-			<div class="karte"><h3>DJ-Party</h3><p>Pult mit 15 eigenen Songs, Tanzfläche, Discokugel und Laser. Alle in der Nähe hören mit.</p></div>
-			<div class="karte"><h3>Outfits und Spiegel</h3><p>Ganze Looks speichern und per Taste wechseln, oder den Look eines anderen ansehen und nachmachen.</p></div>
-			<div class="karte"><h3>Nur Optik</h3><p>Nichts davon gibt einen Vorteil im Spiel. Blocken, Treffer und Bewegung bleiben wie immer.</p></div>
+			<div class="karte"><h3 data-en="Wear">Anziehen</h3><p data-en="Animated capes and wings, up to four pets including every mob, ninja headbands, custom shields, auras and colourful names.">Animierte Capes und Wings, bis zu vier Pets, auch jeder Mob, Ninja-Stirnbänder, eigene Schilde, Auren und bunte Namen.</p></div>
+			<div class="karte"><h3 data-en="Over 50 emotes">Über 50 Emotes</h3><p data-en="Dances, memes, instruments, a Rubik's cube, food, slipping and much more, with their own 3D props.">Tänze, Memes, Instrumente, Zauberwürfel, Essen, Ausrutschen und vieles mehr, mit eigenen 3D-Gegenständen.</p></div>
+			<div class="karte"><h3 data-en="Together">Zusammen</h3><p data-en="High five, picnic, campfire, conga line, rock paper scissors and connect four.">High Five, Picknick, Lagerfeuer, Polonaise, Schere Stein Papier und 4 Gewinnt.</p></div>
+			<div class="karte"><h3 data-en="DJ party">DJ-Party</h3><p data-en="A booth with 15 original songs, dance floor, disco ball and lasers. Everybody nearby hears it.">Pult mit 15 eigenen Songs, Tanzfläche, Discokugel und Laser. Alle in der Nähe hören mit.</p></div>
+			<div class="karte"><h3 data-en="Outfits and mirror">Outfits und Spiegel</h3><p data-en="Save whole looks and switch them with a key, or look at someone else's and wear the same.">Ganze Looks speichern und per Taste wechseln, oder den Look eines anderen ansehen und nachmachen.</p></div>
+			<div class="karte"><h3 data-en="Looks only">Nur Optik</h3><p data-en="None of it gives an advantage. Blocking, hits and movement stay as they are.">Nichts davon gibt einen Vorteil im Spiel. Blocken, Treffer und Bewegung bleiben wie immer.</p></div>
 		</div>
 	</section>
 
 	<section>
-		<h2>So sieht es aus</h2>
-		<p class="klein">Anklicken für Vollbild, mit den Pfeiltasten blättern.</p>
+		<h2 data-en="In motion">In Bewegung</h2>
 		<div class="raster bilder">
-			<figure><a href="bilder/menue.png"><img src="bilder/menue.png" alt="Startseite des Menüs"></a><figcaption>Das Menü</figcaption></figure>
-			<figure><a href="bilder/emotes.png"><img src="bilder/emotes.png" alt="Emote-Auswahl"></a><figcaption>Emotes mit Suche und Favoriten</figcaption></figure>
-			<figure><a href="bilder/rad.png"><img src="bilder/rad.png" alt="Emote-Rad"></a><figcaption>Das Emote-Rad</figcaption></figure>
-			<figure><a href="bilder/party.png"><img src="bilder/party.png" alt="DJ-Pult mit Liedliste"></a><figcaption>Party am DJ-Pult</figcaption></figure>
+			<figure><a href="clips/tanz.webp"><img src="clips/tanz.webp" alt="Griddy mit Pets" loading="lazy"></a><figcaption data-en="Griddy with pets">Griddy mit Pets</figcaption></figure>
+			<figure><a href="clips/party.webp"><img src="clips/party.webp" alt="DJ-Party" loading="lazy"></a><figcaption data-en="DJ party">DJ-Party</figcaption></figure>
+			<figure><a href="clips/schlacht.webp"><img src="clips/schlacht.webp" alt="Schneeballschlacht zu zweit" loading="lazy"></a><figcaption data-en="Snowball fight for two">Schneeballschlacht zu zweit</figcaption></figure>
+			<figure><a href="clips/engel.webp"><img src="clips/engel.webp" alt="Snow Angel" loading="lazy"></a><figcaption data-en="Snow angel">Snow Angel</figcaption></figure>
+			<figure><a href="clips/wuerfel.webp"><img src="clips/wuerfel.webp" alt="Zauberwürfel" loading="lazy"></a><figcaption data-en="Rubik's cube">Zauberwürfel</figcaption></figure>
 		</div>
 	</section>
 
 	<section>
-		<h2>Installieren</h2>
+		<h2 data-en="What it looks like">So sieht es aus</h2>
+		<p class="klein" data-en="Click for full screen, browse with the arrow keys.">Anklicken für Vollbild, mit den Pfeiltasten blättern.</p>
+		<div class="raster bilder">
+			<figure><a href="bilder/winter_ich.png"><img src="bilder/winter_ich.png" alt="Weihnachtsmütze mit Geschenk und Schneemann"></a><figcaption data-en="Santa hat with gift and snowman">Weihnachtsmütze mit Geschenk und Schneemann</figcaption></figure>
+			<figure><a href="bilder/winter_spiel.png"><img src="bilder/winter_spiel.png" alt="Schneeballschlacht und Schneeengel"></a><figcaption data-en="Snowball fight and snow angel">Schneeballschlacht und Schneeengel</figcaption></figure>
+			<figure><a href="bilder/menue.png"><img src="bilder/menue.png" alt="Startseite des Menüs"></a><figcaption data-en="The menu">Das Menü</figcaption></figure>
+			<figure><a href="bilder/emotes.png"><img src="bilder/emotes.png" alt="Emote-Auswahl"></a><figcaption data-en="Emotes with search and favourites">Emotes mit Suche und Favoriten</figcaption></figure>
+			<figure><a href="bilder/rad.png"><img src="bilder/rad.png" alt="Emote-Rad"></a><figcaption data-en="The emote wheel">Das Emote-Rad</figcaption></figure>
+			<figure><a href="bilder/party.png"><img src="bilder/party.png" alt="DJ-Pult mit Liedliste"></a><figcaption data-en="Party at the DJ booth">Party am DJ-Pult</figcaption></figure>
+		</div>
+	</section>
+
+	<section>
+		<h2 data-en="Everything inside">Alles, was drin ist</h2>
+		<p class="klein" data-en="Plus every Minecraft mob as a pet, shields, auras, name styles and stickers.">Dazu jeder Minecraft-Mob als Pet, Schilde, Auren, Namensstile und Sticker.</p>
+		<!-- galerie:start -->
+		<details open><summary>Emotes <span>58</span></summary>
+			<ul class="galerie">
+				<li><img src="galerie/emotes_sixseven.webp" alt="" loading="lazy" width="96" height="96">6 7</li>
+				<li><img src="galerie/emotes_backflip.webp" alt="" loading="lazy" width="96" height="96">Backflip</li>
+				<li><img src="galerie/emotes_banana.webp" alt="" loading="lazy" width="96" height="96">Banana Slip</li>
+				<li><img src="galerie/emotes_boxing.webp" alt="" loading="lazy" width="96" height="96">Boxing</li>
+				<li><img src="galerie/emotes_campfire.webp" alt="" loading="lazy" width="96" height="96">Campfire</li>
+				<li><img src="galerie/emotes_camping.webp" alt="" loading="lazy" width="96" height="96">Camping</li>
+				<li><img src="galerie/emotes_chair.webp" alt="" loading="lazy" width="96" height="96">Chair</li>
+				<li><img src="galerie/emotes_watch.webp" alt="" loading="lazy" width="96" height="96">Check Watch</li>
+				<li><img src="galerie/emotes_cheer.webp" alt="" loading="lazy" width="96" height="96">Cheer</li>
+				<li><img src="galerie/emotes_clap.webp" alt="" loading="lazy" width="96" height="96">Clap</li>
+				<li><img src="galerie/emotes_coffee.webp" alt="" loading="lazy" width="96" height="96">Coffee</li>
+				<li><img src="galerie/emotes_coin.webp" alt="" loading="lazy" width="96" height="96">Coin Toss</li>
+				<li><img src="galerie/emotes_c4.webp" alt="" loading="lazy" width="96" height="96">Connect Four</li>
+				<li><img src="galerie/emotes_dab.webp" alt="" loading="lazy" width="96" height="96">Dab</li>
+				<li><img src="galerie/emotes_dance.webp" alt="" loading="lazy" width="96" height="96">Dance</li>
+				<li><img src="galerie/emotes_dance_pair.webp" alt="" loading="lazy" width="96" height="96">Dance Together</li>
+				<li><img src="galerie/emotes_dj.webp" alt="" loading="lazy" width="96" height="96">DJ Booth</li>
+				<li><img src="galerie/emotes_death.webp" alt="" loading="lazy" width="96" height="96">Drop Dead</li>
+				<li><img src="galerie/emotes_drums.webp" alt="" loading="lazy" width="96" height="96">Drums</li>
+				<li><img src="galerie/emotes_spinner.webp" alt="" loading="lazy" width="96" height="96">Fidget Spinner</li>
+				<li><img src="galerie/emotes_fishing.webp" alt="" loading="lazy" width="96" height="96">Fishing</li>
+				<li><img src="galerie/emotes_fistbump.webp" alt="" loading="lazy" width="96" height="96">Fist Bump</li>
+				<li><img src="galerie/emotes_floss.webp" alt="" loading="lazy" width="96" height="96">Floss</li>
+				<li><img src="galerie/emotes_freezing.webp" alt="" loading="lazy" width="96" height="96">Freezing</li>
+				<li><img src="galerie/emotes_gangnam.webp" alt="" loading="lazy" width="96" height="96">Gangnam Style</li>
+				<li><img src="galerie/emotes_griddy.webp" alt="" loading="lazy" width="96" height="96">Griddy</li>
+				<li><img src="galerie/emotes_guitar.webp" alt="" loading="lazy" width="96" height="96">Guitar</li>
+				<li><img src="galerie/emotes_handshake.webp" alt="" loading="lazy" width="96" height="96">Handshake</li>
+				<li><img src="galerie/emotes_headbang.webp" alt="" loading="lazy" width="96" height="96">Headbang</li>
+				<li><img src="galerie/emotes_highfive.webp" alt="" loading="lazy" width="96" height="96">High Five</li>
+				<li><img src="galerie/emotes_hug.webp" alt="" loading="lazy" width="96" height="96">Hug</li>
+				<li><img src="galerie/emotes_invisible.webp" alt="" loading="lazy" width="96" height="96">Invisible</li>
+				<li><img src="galerie/emotes_wall.webp" alt="" loading="lazy" width="96" height="96">Invisible Wall</li>
+				<li><img src="galerie/emotes_juggling.webp" alt="" loading="lazy" width="96" height="96">Juggling</li>
+				<li><img src="galerie/emotes_kebab.webp" alt="" loading="lazy" width="96" height="96">Kebab</li>
+				<li><img src="galerie/emotes_ldance.webp" alt="" loading="lazy" width="96" height="96">L Dance</li>
+				<li><img src="galerie/emotes_lift.webp" alt="" loading="lazy" width="96" height="96">Lift</li>
+				<li><img src="galerie/emotes_macarena.webp" alt="" loading="lazy" width="96" height="96">Macarena</li>
+				<li><img src="galerie/emotes_naruto.webp" alt="" loading="lazy" width="96" height="96">Naruto Run</li>
+				<li><img src="galerie/emotes_phone.webp" alt="" loading="lazy" width="96" height="96">Phone</li>
+				<li><img src="galerie/emotes_piano.webp" alt="" loading="lazy" width="96" height="96">Piano</li>
+				<li><img src="galerie/emotes_picnic.webp" alt="" loading="lazy" width="96" height="96">Picnic</li>
+				<li><img src="galerie/emotes_pizza.webp" alt="" loading="lazy" width="96" height="96">Pizza</li>
+				<li><img src="galerie/emotes_polonaise.webp" alt="" loading="lazy" width="96" height="96">Polonaise</li>
+				<li><img src="galerie/emotes_popcorn.webp" alt="" loading="lazy" width="96" height="96">Popcorn</li>
+				<li><img src="galerie/emotes_rps.webp" alt="" loading="lazy" width="96" height="96">Rock Paper Scissors</li>
+				<li><img src="galerie/emotes_rubiks.webp" alt="" loading="lazy" width="96" height="96">Rubik&#x27;s Cube</li>
+				<li><img src="galerie/emotes_sit.webp" alt="" loading="lazy" width="96" height="96">Sit</li>
+				<li><img src="galerie/emotes_sleep.webp" alt="" loading="lazy" width="96" height="96">Sleep</li>
+				<li><img src="galerie/emotes_snow_angel.webp" alt="" loading="lazy" width="96" height="96">Snow Angel</li>
+				<li><img src="galerie/emotes_snowball.webp" alt="" loading="lazy" width="96" height="96">Snowball</li>
+				<li><img src="galerie/emotes_snowfight.webp" alt="" loading="lazy" width="96" height="96">Snowball Fight</li>
+				<li><img src="galerie/emotes_sparring.webp" alt="" loading="lazy" width="96" height="96">Sparring</li>
+				<li><img src="galerie/emotes_surrender.webp" alt="" loading="lazy" width="96" height="96">Surrender</li>
+				<li><img src="galerie/emotes_tpose.webp" alt="" loading="lazy" width="96" height="96">T-Pose</li>
+				<li><img src="galerie/emotes_think.webp" alt="" loading="lazy" width="96" height="96">Think</li>
+				<li><img src="galerie/emotes_wave.webp" alt="" loading="lazy" width="96" height="96">Wave</li>
+				<li><img src="galerie/emotes_zombie.webp" alt="" loading="lazy" width="96" height="96">Zombie</li>
+			</ul>
+		</details>
+		<details><summary>Capes <span>9</span></summary>
+			<ul class="galerie">
+				<li><img src="galerie/capes_aurora.webp" alt="" loading="lazy" width="96" height="96">Aurora</li>
+				<li><img src="galerie/capes_circuit.webp" alt="" loading="lazy" width="96" height="96">Circuit</li>
+				<li><img src="galerie/capes_command.webp" alt="" loading="lazy" width="96" height="96">Command</li>
+				<li><img src="galerie/capes_ender_eyes.webp" alt="" loading="lazy" width="96" height="96">Ender Eyes</li>
+				<li><img src="galerie/capes_matrix.webp" alt="" loading="lazy" width="96" height="96">Matrix</li>
+				<li><img src="galerie/capes_portal.webp" alt="" loading="lazy" width="96" height="96">Nether Portal</li>
+				<li><img src="galerie/capes_redstone.webp" alt="" loading="lazy" width="96" height="96">Redstone</li>
+				<li><img src="galerie/capes_terminal.webp" alt="" loading="lazy" width="96" height="96">Terminal</li>
+				<li><img src="galerie/capes_tnt.webp" alt="" loading="lazy" width="96" height="96">TNT</li>
+			</ul>
+		</details>
+		<details><summary>Wings <span>14</span></summary>
+			<ul class="galerie">
+				<li><img src="galerie/wings_angel.webp" alt="" loading="lazy" width="96" height="96">Angel</li>
+				<li><img src="galerie/wings_aurora.webp" alt="" loading="lazy" width="96" height="96">Aurora</li>
+				<li><img src="galerie/wings_butterfly.webp" alt="" loading="lazy" width="96" height="96">Butterfly</li>
+				<li><img src="galerie/wings_circuit.webp" alt="" loading="lazy" width="96" height="96">Circuit</li>
+				<li><img src="galerie/wings_command.webp" alt="" loading="lazy" width="96" height="96">Command</li>
+				<li><img src="galerie/wings_dragon.webp" alt="" loading="lazy" width="96" height="96">Dragon</li>
+				<li><img src="galerie/wings_ender_eyes.webp" alt="" loading="lazy" width="96" height="96">Ender eyes</li>
+				<li><img src="galerie/wings_matrix.webp" alt="" loading="lazy" width="96" height="96">Matrix</li>
+				<li><img src="galerie/wings_mechanical.webp" alt="" loading="lazy" width="96" height="96">Mechanical</li>
+				<li><img src="galerie/wings_phoenix.webp" alt="" loading="lazy" width="96" height="96">Phoenix</li>
+				<li><img src="galerie/wings_portal.webp" alt="" loading="lazy" width="96" height="96">Portal</li>
+				<li><img src="galerie/wings_redstone.webp" alt="" loading="lazy" width="96" height="96">Redstone</li>
+				<li><img src="galerie/wings_terminal.webp" alt="" loading="lazy" width="96" height="96">Terminal</li>
+				<li><img src="galerie/wings_tnt.webp" alt="" loading="lazy" width="96" height="96">Tnt</li>
+			</ul>
+		</details>
+		<details><summary>Pets <span>8</span></summary>
+			<ul class="galerie">
+				<li><img src="galerie/pets_command_block.webp" alt="" loading="lazy" width="96" height="96">Command Block</li>
+				<li><img src="galerie/pets_gift.webp" alt="" loading="lazy" width="96" height="96">Gift</li>
+				<li><img src="galerie/pets_mini_tnt.webp" alt="" loading="lazy" width="96" height="96">Mini TNT</li>
+				<li><img src="galerie/pets_observer.webp" alt="" loading="lazy" width="96" height="96">Observer</li>
+				<li><img src="galerie/pets_piston.webp" alt="" loading="lazy" width="96" height="96">Piston</li>
+				<li><img src="galerie/pets_redstone_blob.webp" alt="" loading="lazy" width="96" height="96">Redstone Blob</li>
+				<li><img src="galerie/pets_redstone_lamp.webp" alt="" loading="lazy" width="96" height="96">Redstone Lamp</li>
+				<li><img src="galerie/pets_snowman.webp" alt="" loading="lazy" width="96" height="96">Snowman</li>
+			</ul>
+		</details>
+		<details><summary>Headbands <span>14</span></summary>
+			<ul class="galerie">
+				<li><img src="galerie/gear_aurora.webp" alt="" loading="lazy" width="96" height="96">Aurora</li>
+				<li><img src="galerie/gear_black.webp" alt="" loading="lazy" width="96" height="96">Black</li>
+				<li><img src="galerie/gear_blue.webp" alt="" loading="lazy" width="96" height="96">Blue</li>
+				<li><img src="galerie/gear_circuit.webp" alt="" loading="lazy" width="96" height="96">Circuit</li>
+				<li><img src="galerie/gear_command.webp" alt="" loading="lazy" width="96" height="96">Command</li>
+				<li><img src="galerie/gear_ender_eyes.webp" alt="" loading="lazy" width="96" height="96">Ender eyes</li>
+				<li><img src="galerie/gear_matrix.webp" alt="" loading="lazy" width="96" height="96">Matrix</li>
+				<li><img src="galerie/gear_portal.webp" alt="" loading="lazy" width="96" height="96">Portal</li>
+				<li><img src="galerie/gear_red.webp" alt="" loading="lazy" width="96" height="96">Red</li>
+				<li><img src="galerie/gear_redstone.webp" alt="" loading="lazy" width="96" height="96">Redstone</li>
+				<li><img src="galerie/gear_santa.webp" alt="" loading="lazy" width="96" height="96">Santa Hat</li>
+				<li><img src="galerie/gear_terminal.webp" alt="" loading="lazy" width="96" height="96">Terminal</li>
+				<li><img src="galerie/gear_tnt.webp" alt="" loading="lazy" width="96" height="96">Tnt</li>
+				<li><img src="galerie/gear_white.webp" alt="" loading="lazy" width="96" height="96">White</li>
+			</ul>
+		</details>
+		<!-- galerie:end -->
+	</section>
+
+	<section>
+		<h2 data-en="Install">Installieren</h2>
 		<ol>
-			<li>Minecraft <b>26.2</b> mit <b>Fabric Loader 0.19.5</b> oder neuer (am einfachsten über CurseForge oder den Installer von fabricmc.net).</li>
-			<li><b>Fabric API</b> für 26.2 in den Ordner <code>mods</code> legen.</li>
-			<li><code>cosmetix-1.0.0-release.jar</code> in denselben Ordner legen. Alles ist fest eingebaut, eigene Dateien braucht es nicht.</li>
-			<li>Spiel starten. Links im Hauptmenü gibt es den Knopf <b>Cosmetix</b>.</li>
-			<li>Damit ihr euch auf fremden Servern seht: im Menü unten links <b>Online</b> einschalten, bei allen. Der Online-Dienst ist nur für freigegebene Spieler: Schalte ihn ein und sag der Person, die dir die Mod gegeben hat, deinen Spielernamen.</li>
+			<li data-en="Minecraft &lt;b&gt;26.2&lt;/b&gt; with &lt;b&gt;Fabric Loader 0.19.5&lt;/b&gt; or newer (easiest with CurseForge or the &lt;a href=&quot;https://fabricmc.net/use/installer/&quot;&gt;Fabric installer&lt;/a&gt;).">Minecraft <b>26.2</b> mit <b>Fabric Loader 0.19.5</b> oder neuer (am einfachsten über CurseForge oder den <a href="https://fabricmc.net/use/installer/">Fabric-Installer</a>).</li>
+			<li data-en="Put &lt;a href=&quot;https://modrinth.com/mod/fabric-api&quot;&gt;Fabric API&lt;/a&gt; for 26.2 into the &lt;code&gt;mods&lt;/code&gt; folder."><a href="https://modrinth.com/mod/fabric-api">Fabric API</a> für 26.2 in den Ordner <code>mods</code> legen.</li>
+			<li data-en="Put &lt;code&gt;cosmetix-1.0.0-release.jar&lt;/code&gt; into the same folder. Everything is built in, no other files are needed."><code>cosmetix-1.0.0-release.jar</code> in denselben Ordner legen. Alles ist fest eingebaut, eigene Dateien braucht es nicht.</li>
+			<li data-en="Start the game. There is a &lt;b&gt;Cosmetix&lt;/b&gt; button on the left of the main menu.">Spiel starten. Links im Hauptmenü gibt es den Knopf <b>Cosmetix</b>.</li>
+			<li data-en="To see each other on other servers, everybody turns on &lt;b&gt;Online&lt;/b&gt; at the bottom left of the menu. The online service is for approved players only: turn it on and tell the person who gave you the mod your player name.">Damit ihr euch auf fremden Servern seht: im Menü unten links <b>Online</b> einschalten, bei allen. Der Online-Dienst ist nur für freigegebene Spieler: Schalte ihn ein und sag der Person, die dir die Mod gegeben hat, deinen Spielernamen.</li>
 		</ol>
-		<p class="klein">Zu viel los? Im Menü unter <b>Settings</b> kannst du Dinge von anderen ausblenden und die DJ-Musik leiser stellen.</p>
-		<p class="klein">Alle brauchen dieselbe Version der Jar, sonst sehen oder hören sie manches nicht.
+		<p class="klein" data-en="Too much going on? Under &lt;b&gt;Settings&lt;/b&gt; you can hide what others do and turn the DJ music down.">Zu viel los? Im Menü unter <b>Settings</b> kannst du Dinge von anderen ausblenden und die DJ-Musik leiser stellen.</p>
+		<p class="klein" data-en="Everybody needs the same version of the jar, or some things are not seen or heard. With &quot;Online&quot; on, your player ID and what you wear or play are sent to the Cosmetix online service. With it off nothing is sent.">Alle brauchen dieselbe Version der Jar, sonst sehen oder hören sie manches nicht.
 		Mit "Online" werden deine Spieler-ID und das, was du trägst oder spielst, an den Online-Dienst von Cosmetix geschickt. Ausgeschaltet wird nichts verschickt.</p>
 	</section>
 
 	<section>
-		<h2>Tasten</h2>
+		<h2 data-en="Common problems">Häufige Probleme</h2>
+		<details><summary data-en="The game does not start">Das Spiel startet nicht</summary><p data-en="Check that it really is Minecraft 26.2 with Fabric and that Fabric API for 26.2 is in the mods folder.">Prüfe, ob es wirklich Minecraft 26.2 mit Fabric ist und ob Fabric API für 26.2 im Ordner mods liegt.</p></details>
+		<details><summary data-en="I do not see what my friends wear">Ich sehe die Sachen meiner Freunde nicht</summary><p data-en="Everybody needs the latest jar. On servers without the mod, everybody needs &quot;Online&quot; turned on and has to be approved.">Alle brauchen die neueste Jar. Auf Servern ohne die Mod muss bei allen "Online" an sein, und jeder muss freigegeben sein.</p></details>
+		<details><summary data-en="&quot;Online&quot; does not connect">"Online" verbindet sich nicht</summary><p data-en="You are probably not approved yet. Send your player name to the person who gave you the mod.">Wahrscheinlich bist du noch nicht freigegeben. Schick der Person, die dir die Mod gegeben hat, deinen Spielernamen.</p></details>
+		<details><summary data-en="After an update things are doubled or old">Nach dem Update ist alles doppelt oder alt</summary><p data-en="Only one Cosmetix jar may be in the mods folder. Delete the old one.">Im Ordner mods darf nur eine Cosmetix-Jar liegen. Die alte löschen.</p></details>
+		<details><summary data-en="I do not hear the DJ music">Ich höre die DJ-Musik nicht</summary><p data-en="Check DJ music and its volume under Settings in the Cosmetix menu.">Im Cosmetix-Menü unter Settings die DJ-Musik und ihre Lautstärke prüfen.</p></details>
+	</section>
+
+	<section>
+		<h2 data-en="Keys">Tasten</h2>
 		<table>
-			<tr><td><kbd>K</kbd></td><td>Menü öffnen</td></tr>
-			<tr><td><kbd>B</kbd></td><td>Gedrückt halten: Emote-Rad. Mit dem Mausrad blätterst du.</td></tr>
-			<tr><td><kbd>N</kbd></td><td>Emote stoppen</td></tr>
-			<tr><td><kbd>G</kbd></td><td>Bei jemandem mitmachen, den du anschaust; beim eigenen DJ-Pult die Liedliste</td></tr>
-			<tr><td><kbd>U</kbd></td><td>Gedrückt halten: Sticker</td></tr>
-			<tr><td><kbd>J</kbd></td><td>Zufälliges Emote</td></tr>
-			<tr><td><kbd>O</kbd></td><td>Nächstes gespeichertes Outfit anziehen</td></tr>
-			<tr><td><kbd>I</kbd></td><td>Spiegel: Profil des Spielers ansehen, den du anschaust, und seinen Look nachmachen</td></tr>
-			<tr><td><kbd>H</kbd></td><td>Emote einfrieren (siehst nur du)</td></tr>
+			<tr><td><kbd>K</kbd></td><td data-en="Open the menu">Menü öffnen</td></tr>
+			<tr><td><kbd>B</kbd></td><td data-en="Hold: emote wheel. The mouse wheel turns the pages.">Gedrückt halten: Emote-Rad. Mit dem Mausrad blätterst du.</td></tr>
+			<tr><td><kbd>N</kbd></td><td data-en="Stop the emote">Emote stoppen</td></tr>
+			<tr><td><kbd>G</kbd></td><td data-en="Join the player you look at; at your own DJ booth: the song list">Bei jemandem mitmachen, den du anschaust; beim eigenen DJ-Pult die Liedliste</td></tr>
+			<tr><td><kbd>U</kbd></td><td data-en="Hold: stickers">Gedrückt halten: Sticker</td></tr>
+			<tr><td><kbd>J</kbd></td><td data-en="Random emote">Zufälliges Emote</td></tr>
+			<tr><td><kbd>O</kbd></td><td data-en="Wear the next saved outfit">Nächstes gespeichertes Outfit anziehen</td></tr>
+			<tr><td><kbd>I</kbd></td><td data-en="Mirror: see the profile of the player you look at and wear their look">Spiegel: Profil des Spielers ansehen, den du anschaust, und seinen Look nachmachen</td></tr>
+			<tr><td><kbd>H</kbd></td><td data-en="Freeze the emote (only you see it)">Emote einfrieren (siehst nur du)</td></tr>
 		</table>
 	</section>
-	<p class="klein" style="margin-top: 48px">Cosmetix ist kein offizielles Minecraft-Produkt und weder von Mojang noch von Microsoft
+	<p class="klein" style="margin-top: 48px" data-en="Cosmetix is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.">Cosmetix ist kein offizielles Minecraft-Produkt und weder von Mojang noch von Microsoft
 	genehmigt oder mit ihnen verbunden.</p>
 </main>
 <dialog id="voll" aria-label="Bild im Vollbild"><img alt=""></dialog>
@@ -120,6 +301,47 @@
 		if (e.key === 'ArrowRight') zeige(nummer + 1);
 		if (e.key === 'ArrowLeft') zeige(nummer - 1);
 	});
+
+	// German is written in the page, English sits in data-en
+	const texte = [...document.querySelectorAll('[data-en]')].map(e => ({ e, de: e.innerHTML, en: e.dataset.en }));
+	const sprache = document.getElementById('sprache');
+	function lies(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+	function merke(key, value) { try { localStorage.setItem(key, value); } catch (e) { } }
+	function stelle(lang) {
+		texte.forEach(t => t.e.innerHTML = lang === 'en' ? t.en : t.de);
+		document.documentElement.lang = lang;
+		sprache.textContent = lang === 'en' ? 'Deutsch' : 'English';
+		merke('sprache', lang);
+	}
+	sprache.addEventListener('click', () => stelle(document.documentElement.lang === 'en' ? 'de' : 'en'));
+	stelle(lies('sprache') || ((navigator.language || 'de').startsWith('de') ? 'de' : 'en'));
+
+	const flaeche = document.getElementById('schnee'), stift = flaeche.getContext('2d'), knopf = document.getElementById('flocken');
+	const flocken = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: 0.4 + Math.random(), p: Math.random() * 7 }));
+	let schneit = lies('schnee') ? lies('schnee') === 'an' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let zuletzt = 0;
+	function male(zeit) {
+		const dt = Math.min(50, zeit - zuletzt) / 1000;
+		zuletzt = zeit;
+		if (flaeche.width !== innerWidth || flaeche.height !== innerHeight) { flaeche.width = innerWidth; flaeche.height = innerHeight; }
+		stift.clearRect(0, 0, flaeche.width, flaeche.height);
+		if (!schneit) return;
+		stift.fillStyle = 'rgba(235, 242, 255, .5)';
+		for (const f of flocken) {
+			f.y = (f.y + f.v * dt * 0.06) % 1;
+			// square flakes, like the game
+			stift.fillRect(f.x * flaeche.width + Math.sin(zeit / 1400 + f.p) * 14, f.y * flaeche.height, f.r * 1.7, f.r * 1.7);
+		}
+		requestAnimationFrame(male);
+	}
+	function schalte(an) {
+		schneit = an;
+		knopf.setAttribute('aria-pressed', an);
+		knopf.style.opacity = an ? 1 : 0.5;
+		requestAnimationFrame(male);
+	}
+	knopf.addEventListener('click', () => { schalte(!schneit); merke('schnee', schneit ? 'an' : 'aus'); });
+	schalte(schneit);
 </script>
 </body>
 </html>
