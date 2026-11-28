@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmetix</title>
+<style>
+	:root { --bg: #0f0f15; --card: #191923; --line: #2e2e3e; --text: #f2f4f8; --muted: #9aa0b2; --accent: #8b5cf6; --blue: #3b82f6; }
+	* { box-sizing: border-box; }
+	body { margin: 0; background: radial-gradient(1200px 600px at 50% -100px, #2a1c4d, var(--bg) 70%) var(--bg); color: var(--text);
+		font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
+	main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+	header { text-align: center; padding: 24px 0 8px; }
+	header img { width: 112px; image-rendering: pixelated; }
+	h1 { font-size: 44px; margin: 8px 0 0; letter-spacing: 1px; }
+	header p { color: var(--muted); margin: 4px 0 20px; font-size: 18px; }
+	.knopf { display: inline-block; background: linear-gradient(90deg, var(--accent), var(--blue)); color: #fff; text-decoration: none;
+		padding: 13px 28px; border-radius: 10px; font-weight: 600; }
+	.klein { color: var(--muted); font-size: 14px; }
+	section { margin-top: 44px; }
+	h2 { font-size: 22px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+	.raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+	.karte { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+	.karte h3 { margin: 0 0 4px; font-size: 17px; }
+	.karte p { margin: 0; color: var(--muted); font-size: 15px; }
+	figure { margin: 0; }
+	figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); image-rendering: pixelated; display: block; }
+	figcaption { color: var(--muted); font-size: 14px; padding: 6px 2px; }
+	ol li { margin: 8px 0; }
+	code, kbd { background: #23232f; border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; font: 14px Consolas, monospace; }
+	table { border-collapse: collapse; width: 100%; }
+	td { border-bottom: 1px solid var(--line); padding: 7px 4px; }
+	td:first-child { width: 70px; }
+</style>
+</head>
+<body>
+<main>
+	<header>
+		<img src="bilder/logo.png" alt="">
+		<h1>Cosmetix</h1>
+		<p>Capes, Wings, Pets, Emotes und eine eigene DJ-Party für Minecraft 26.2</p>
+		<a class="knopf" href="cosmetix-1.0.0-release.jar" download>Mod herunterladen</a>
+		<p class="klein">Rund 30 MB, mit allem drin. Für Minecraft 26.2 mit Fabric.</p>
+	</header>
+
+	<section>
+		<h2>Was drin ist</h2>
+		<div class="raster">
+			<div class="karte"><h3>Anziehen</h3><p>Animierte Capes und Wings, bis zu vier Pets, auch jeder Mob, Ninja-Stirnbänder, eigene Schilde, Auren und bunte Namen.</p></div>
+			<div class="karte"><h3>Über 50 Emotes</h3><p>Tänze, Memes, Instrumente, Zauberwürfel, Essen, Ausrutschen und vieles mehr, mit eigenen 3D-Gegenständen.</p></div>
+			<div class="karte"><h3>Zusammen</h3><p>High Five, Picknick, Lagerfeuer, Polonaise, Schere Stein Papier und 4 Gewinnt.</p></div>
+			<div class="karte"><h3>DJ-Party</h3><p>Pult mit 15 eigenen Songs, Tanzfläche, Discokugel und Laser. Alle in der Nähe hören mit.</p></div>
+			<div class="karte"><h3>Outfits und Spiegel</h3><p>Ganze Looks speichern und per Taste wechseln, oder den Look eines anderen ansehen und nachmachen.</p></div>
+			<div class="karte"><h3>Nur Optik</h3><p>Nichts davon gibt einen Vorteil im Spiel. Blocken, Treffer und Bewegung bleiben wie immer.</p></div>
+		</div>
+	</section>
+
+	<section>
+		<h2>So sieht es aus</h2>
+		<div class="raster">
+			<figure><img src="bilder/menue.png" alt="Startseite des Menüs"><figcaption>Das Menü</figcaption></figure>
+			<figure><img src="bilder/emotes.png" alt="Emote-Auswahl"><figcaption>Emotes mit Suche und Favoriten</figcaption></figure>
+			<figure><img src="bilder/rad.png" alt="Emote-Rad"><figcaption>Das Emote-Rad</figcaption></figure>
+			<figure><img src="bilder/party.png" alt="DJ-Pult mit Liedliste"><figcaption>Party am DJ-Pult</figcaption></figure>
+		</div>
+	</section>
+
+	<section>
+		<h2>Installieren</h2>
+		<ol>
+			<li>Minecraft <b>26.2</b> mit <b>Fabric Loader 0.19.5</b> oder neuer (am einfachsten über CurseForge oder den Installer von fabricmc.net).</li>
+			<li><b>Fabric API</b> für 26.2 in den Ordner <code>mods</code> legen.</li>
+			<li><code>cosmetix-1.0.0-release.jar</code> in denselben Ordner legen. Alles ist fest eingebaut, eigene Dateien braucht es nicht.</li>
+			<li>Spiel starten. Links im Hauptmenü gibt es den Knopf <b>Cosmetix</b>.</li>
+			<li>Damit ihr euch auf fremden Servern seht: im Menü unten links <b>Online</b> einschalten, bei allen. Der Online-Dienst ist nur für freigegebene Spieler: Schalte ihn ein und sag der Person, die dir die Mod gegeben hat, deinen Spielernamen.</li>
+		</ol>
+		<p class="klein">Zu viel los? Im Menü unter <b>Settings</b> kannst du Dinge von anderen ausblenden und die DJ-Musik leiser stellen.</p>
+		<p class="klein">Alle brauchen dieselbe Version der Jar, sonst sehen oder hören sie manches nicht.
+		Mit "Online" werden deine Spieler-ID und das, was du trägst oder spielst, an den Online-Dienst von Cosmetix geschickt. Ausgeschaltet wird nichts verschickt.</p>
+	</section>
+
+	<section>
+		<h2>Tasten</h2>
+		<table>
+			<tr><td><kbd>K</kbd></td><td>Menü öffnen</td></tr>
+			<tr><td><kbd>B</kbd></td><td>Gedrückt halten: Emote-Rad. Mit dem Mausrad blätterst du.</td></tr>
+			<tr><td><kbd>N</kbd></td><td>Emote stoppen</td></tr>
+			<tr><td><kbd>G</kbd></td><td>Bei jemandem mitmachen, den du anschaust; beim eigenen DJ-Pult die Liedliste</td></tr>
+			<tr><td><kbd>U</kbd></td><td>Gedrückt halten: Sticker</td></tr>
+			<tr><td><kbd>J</kbd></td><td>Zufälliges Emote</td></tr>
+			<tr><td><kbd>O</kbd></td><td>Nächstes gespeichertes Outfit anziehen</td></tr>
+			<tr><td><kbd>I</kbd></td><td>Spiegel: Profil des Spielers ansehen, den du anschaust, und seinen Look nachmachen</td></tr>
+			<tr><td><kbd>H</kbd></td><td>Emote einfrieren (siehst nur du)</td></tr>
+		</table>
+	</section>
+	<p class="klein" style="margin-top: 48px">Cosmetix ist kein offizielles Minecraft-Produkt und weder von Mojang noch von Microsoft
+	genehmigt oder mit ihnen verbunden.</p>
+</main>
+</body>
+</html>
